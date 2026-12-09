@@ -1,0 +1,85 @@
+# run: 2026-12-09 23:33, PHP 8.4.28, PHPUnit 12.5.48
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\unit-tests\phpunit.xml
+
+................................................................. 65 / 65 (100%)
+
+
+Time: 00:02.135, Memory: 18.00 MB
+
+Auth Service
+ ✔ Login with unknown email fails
+ ✔ Login with wrong password fails
+ ✔ Successful login returns token and hides password hash
+ ✔ Login token is valid for 48 hours and contains no hash
+ ✔ Register without password fails
+ ✔ Register with existing email fails
+ ✔ Register stores only a hash and default user role
+
+Cart Item Service
+ ✔ Missing user id is rejected
+ ✔ Missing product id is rejected
+ ✔ Unknown product is rejected and nothing is saved
+ ✔ New item is inserted with given quantity
+ ✔ Missing quantity defaults to one
+ ✔ Zero or negative quantity is raised to one
+ ✔ Same product again adds to existing quantity
+
+Order Service
+ ✔ Empty cart cannot become an order
+ ✔ Order total is sum of price times quantity
+ ✔ One order item is saved per cart line with price snapshot
+ ✔ Created order is returned with its items
+ ✔ Unknown order id returns false without loading items
+
+Validation Helper
+ ✔ Valid email is trimmed and lowercased
+ ✔ Invalid email is rejected with empty·string
+ ✔ Invalid email is rejected with missing·@
+ ✔ Invalid email is rejected with missing·domain
+ ✔ Valid username is accepted with exactly·3·letters·(lower·boundary)
+ ✔ Valid username is accepted with two·words·with·a·space
+ ✔ Valid username is accepted with HTML·tags·are·stripped
+ ✔ Invalid username is rejected with empty
+ ✔ Invalid username is rejected with 2·letters·(just·below·minimum)
+ ✔ Invalid username is rejected with contains·a·digit
+ ✔ Invalid username is rejected with contains·an·underscore
+ ✔ Password with six characters and all classes is accepted
+ ✔ Weak password is rejected with empty
+ ✔ Weak password is rejected with 5·characters
+ ✔ Weak password is rejected with no·uppercase·letter
+ ✔ Weak password is rejected with no·lowercase·letter
+ ✔ Weak password is rejected with no·digit
+ ✔ Valid price is returned as float with zero·(lower·boundary)
+ ✔ Valid price is returned as float with upper·boundary·999999
+ ✔ Valid price is returned as float with numeric·string
+ ✔ Invalid price is rejected with null
+ ✔ Invalid price is rejected with just·below·zero
+ ✔ Invalid price is rejected with just·above·upper·limit
+ ✔ Valid stock is returned as int with missing·value·defaults·to·0
+ ✔ Valid stock is returned as int with zero·(boundary)
+ ✔ Valid stock is returned as int with numeric·string
+ ✔ Negative stock is rejected
+ ✔ Valid phone is accepted with exactly·8·digits·(boundary)
+ ✔ Valid phone is accepted with international·format·with·signs
+ ✔ Invalid phone is rejected with empty
+ ✔ Invalid phone is rejected with 7·digits
+ ✔ Invalid phone is rejected with contains·letters
+ ✔ Product name with three characters is accepted
+ ✔ Product name shorter than three after stripping tags is rejected
+ ✔ Required field accepts zero and trims text
+ ✔ Required field rejects empty string with field name
+ ✔ Address boundaries
+ ✔ Address with four characters is rejected
+ ✔ Valid zip is uppercased with Bosnian·5-digit·ZIP
+ ✔ Valid zip is uppercased with lowercase·is·converted·(3·chars)
+ ✔ Valid zip is uppercased with UK·style·with·space
+ ✔ Invalid zip is rejected with empty
+ ✔ Invalid zip is rejected with 2·characters
+ ✔ Invalid zip is rejected with forbidden·character
+ ✔ Sanitize string removes tags and encodes quotes
+ ✔ Sanitize email trims and lowercases
+
+OK (65 tests, 100 assertions)

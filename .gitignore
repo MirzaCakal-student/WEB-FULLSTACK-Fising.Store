@@ -1,2 +1,10 @@
 /vendor/
-/BACKEND/vendor/
+/BACKEND/vendor/.env
+CLAUDE.md
+HANDOFF.md
+study/
+.claude/
+*.local.md
+test-results/
+playwright-report/
+coverage/

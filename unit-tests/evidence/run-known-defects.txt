@@ -1,0 +1,62 @@
+# run: 2026-12-09 23:33
+> phpunit --testdox --group known-defect
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\unit-tests\phpunit.xml
+
+FFFFE                                                               5 / 5 (100%)
+
+Time: 00:00.265, Memory: 18.00 MB
+
+Auth Service
+ ✘ Client cannot register itself as admin
+   ┐
+   ├ Failed asserting that two strings are identical.
+   ├ --- Expected                                    
+   ├ +++ Actual                                      
+   ├ @@ @@                                           
+   ├ -'user'                                         
+   ├ +'admin'                                        
+   │
+   │ C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\unit-tests\tests\AuthServiceTest.php:146
+   ┴
+ ✘ Jwt secret is at least 256 bits
+   ┐
+   ├ JWT secret is shorter than 32 bytes                           
+   ├ Failed asserting that 30 is equal to 32 or is greater than 32.
+   │
+   │ C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\unit-tests\tests\AuthServiceTest.php:154
+   ┴
+
+Cart Item Service
+ ✘ Quantity above stock is rejected
+   ┐
+   ├ BaseDao::insert([...]) was not expected to be called.
+   │
+   │ C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\BACKEND\rest\SERVICES\CartItemService.php:46
+   │ C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\unit-tests\tests\CartItemServiceTest.php:111
+   ┴
+
+Order Service
+ ✘ Order total includes shipping shown at checkout
+   ┐
+   ├ Expectation failed for method name is "insert" when invoked 1 time
+   ├ Failed asserting that 26.0 matches expected 31.0.                 
+   │
+   │ C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\BACKEND\rest\SERVICES\OrderService.php:46
+   │ C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\unit-tests\tests\OrderServiceTest.php:123
+   ┴
+
+Validation Helper
+ ✘ Username with local letter is accepted
+   ┐
+   ├ Exception: Username should contain only letters and spaces.
+   │
+   │ C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\BACKEND\rest\SERVICES\ValidationHelper.php:68
+   │ C:\Users\MIRZA\Desktop\SQA_Project\WEB-FULLSTACK-Fising.Store\unit-tests\tests\ValidationHelperTest.php:75
+   ┴
+
+ERRORS!
+Tests: 5, Assertions: 6, Errors: 1, Failures: 4.
+Script phpunit --testdox --group known-defect handling the test:defects event returned with error code 2
